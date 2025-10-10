@@ -23,6 +23,8 @@ class BookSerializer(serializers.ModelSerializer):
     )
     is_ebook = serializers.SerializerMethodField()
     is_external = serializers.BooleanField(read_only=True)
+    pdf_file_url = serializers.SerializerMethodField()
+    cover_image_url = serializers.SerializerMethodField()
 
     available_status = serializers.SerializerMethodField()
     def get_available_status(self, obj):
@@ -30,17 +32,27 @@ class BookSerializer(serializers.ModelSerializer):
     """
     This serializer represents a book.
     """
-    
+    def get_pdf_file_url(self, obj):
+        if obj.pdf_file:
+            # Return full Cloudinary URL
+            return obj.pdf_file.url
+        return None
+    def get_cover_image_url(self, obj):
+        if obj.cover_image:
+            # Return full Cloudinary URL
+            return obj.cover_image.url
+        return None
     # Define the fields to include in the serializer
 
     class Meta:
         model = Book
         fields = ['id', 'book_uuid', 'title', 'author', 'publisher','categories', 'is_available', 
-                 'pdf_file', 'cover_image', 'total_copies', 'available_copies','is_featured',
+                 'pdf_file', 'cover_image', 'total_copies', 'available_copies','is_featured',  'pdf_file_url', 'cover_image_url',
                  'book_type', 'download_permission', 'is_ebook', 'available_status', 'created_at',
                  'external_source', 'is_external', 'description', 'publication_date', 'summary']
         extra_kwargs = {
             'pdf_file': {'required': False, 'allow_null': True},
+            'cover_image': {'required': False, 'allow_null': True},
         }
         read_only_fields = ['is_available', 'created_at']
     def get_is_ebook(self, obj):

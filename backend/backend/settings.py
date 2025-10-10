@@ -174,4 +174,4 @@ DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 # STATICFILES_STORAGE = 'cloudinary_storage.storage.StaticHashedCloudinaryStorage'
 
 # Media URL configuration (Cloudinary will handle the URLs)
-MEDIA_URL = 'ELib/media/'
+MEDIA_URL = '/media/'
