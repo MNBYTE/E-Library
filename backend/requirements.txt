@@ -30,7 +30,7 @@ PyJWT==2.9.0
 pypiwin32==223
 python-dotenv==1.1.1
 pyttsx3==2.98
-pywin32==308
+pywin32>=308
 PyYAML==6.0.2
 referencing==0.36.2
 requests==2.32.3
