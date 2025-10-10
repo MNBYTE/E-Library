@@ -132,11 +132,7 @@ export default function MyBooksPage() {
                         <div className="relative w-24 h-32 flex-shrink-0">
                           <Image
                             src={
-                              borrowed.book.cover_image 
-                                ? borrowed.book.cover_image.startsWith("http")
-                                  ? borrowed.book.cover_image
-                                  : `${process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000"}${borrowed.book.cover_image}`
-                                : "/placeholder.svg"
+                              borrowed.book.cover_image_url
                             }
                             alt={borrowed.book.title}
                             fill
@@ -234,11 +230,7 @@ export default function MyBooksPage() {
                       <div className="relative w-24 h-32 flex-shrink-0">
                         <Image
                           src={
-                            borrowed.book.cover_image 
-                              ? borrowed.book.cover_image.startsWith("http")
-                                ? borrowed.book.cover_image
-                                : `${process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000"}${borrowed.book.cover_image}`
-                              : "/placeholder.svg"
+                            borrowed.book.cover_image_url
                           }
                           alt={borrowed.book.title}
                           fill

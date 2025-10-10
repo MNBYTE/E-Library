@@ -12,7 +12,7 @@ import { AuthModal } from "./auth-modal"
 import { Download, BookOpen, Eye } from "lucide-react"
 import { toast } from "@/hooks/use-toast"
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api"
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL 
 
 interface BookCardProps {
   book: Book
@@ -120,11 +120,7 @@ const handleReadOnline = async () => {
         <div className="relative aspect-[3/4] overflow-hidden rounded-t-lg">
           <Image 
   src={
-    book.cover_image
-      ? book.cover_image.startsWith("http")
-        ? book.cover_image
-        : `http://localhost:8000${book.cover_image}`
-      : "/placeholder.svg"
+    book.cover_image_url
   }
             alt={book.title} 
             fill 

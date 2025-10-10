@@ -26,6 +26,7 @@ export default function VideoDetailsPage() {
   const [error, setError] = useState<string | null>(null)
   const [showPlayer, setShowPlayer] = useState(false)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
   useEffect(() => {
     async function fetchData() {

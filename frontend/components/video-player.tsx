@@ -5,12 +5,13 @@ import ReactPlayer from 'react-player'
 interface VideoPlayerProps {
   video: Video
 }
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export function VideoPlayer({ video }: VideoPlayerProps) {
   return (
     <div className="aspect-video">
       <ReactPlayer
-        url={`http://localhost:8000${video.video_file}`}
+        url={`${API_BASE_URL}/${video.video_file}`}
         width="100%"
         height="100%"
         controls

@@ -7,7 +7,9 @@ export interface Book {
   categories: string[]
   is_available: boolean | true
   pdf_file: string | null
+  pdf_file_url:string
   cover_image: string
+  cover_image_url: string
   total_copies: number
   available_copies: number
   is_featured: boolean

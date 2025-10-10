@@ -15,7 +15,7 @@ import { BorrowModal } from "@/components/borrow-modal"
 import { Card, CardContent } from "@/components/ui/card"
 import { AuthModal } from "@/components/auth-modal"
 import { useToast } from "@/hooks/use-toast"
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api"
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL 
 
 
 export default function BookDetailPage() {
@@ -180,11 +180,7 @@ const handleReadOnline = async () => {
         <div className="relative aspect-[3/4] rounded-lg overflow-hidden shadow-lg">
 <Image
   src={
-    book.cover_image
-      ? book.cover_image.startsWith("http")
-        ? book.cover_image
-        : `http://localhost:8000${book.cover_image}`
-      : "/placeholder.svg"
+    book.cover_image_url
   }
             alt={book.title}
             fill
@@ -369,11 +365,7 @@ const handleReadOnline = async () => {
                   <div className="relative flex-1">
                     <Image
                       src={
-                        book.cover_image
-                          ? book.cover_image.startsWith("http")
-                            ? book.cover_image
-                            : `http://localhost:8000${book.cover_image}`
-                          : "/placeholder.svg"
+                        book.cover_image_url
                       }
                       alt={book.title}
                       fill

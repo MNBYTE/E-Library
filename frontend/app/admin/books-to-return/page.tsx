@@ -199,13 +199,7 @@ const handleReturnBook = async (borrowId: number, bookUuid: string) => {
                   <div key={borrowed.id} className="flex flex-col md:flex-row gap-4 border rounded-lg p-4">
                     <div className="relative w-24 h-32 flex-shrink-0">
 <Image
-src={
-    borrowed.book.cover_image
-      ? borrowed.book.cover_image.startsWith("http")
-      ? borrowed.book.cover_image
-      : `http://localhost:8000${borrowed.book.cover_image}`
-        : "/placeholder.svg"
-  }
+src={borrowed.book.cover_image_url}
   alt={borrowed.book.title}
   fill
   className="object-fill rounded"
