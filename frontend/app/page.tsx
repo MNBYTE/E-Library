@@ -31,7 +31,8 @@ export default function HomePage() {
     totalCategories: 0,
   })
   const [loading, setLoading] = useState(true)
-
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+  
   useEffect(() => {
     async function loadData() {
       try {
@@ -51,7 +52,7 @@ export default function HomePage() {
             bookCount: booksData.filter((b) => b.categories.includes(cat.name)).length,
           })),
         )
-        const res = await fetch("http://127.0.0.1:8000/api/featured/")
+        const res = await fetch(`${API_BASE_URL}/featured/`)
         const data = await res.json()
         setFeaturedBooks((data.books || []).slice(0, 4))
 
