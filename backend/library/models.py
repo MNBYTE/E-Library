@@ -8,6 +8,7 @@ from django.core.validators import FileExtensionValidator
 import random
 from django.db.models.signals import post_save
 from django.dispatch import receiver
+from cloudinary.models import CloudinaryField
 
 class User(AbstractUser):
     ROLES = (('user', 'Member'), ('admin', 'Admin'))
@@ -57,8 +58,8 @@ class Book(models.Model):
     title = models.CharField(max_length=200)
     author = models.CharField(max_length=100)
     is_available = models.BooleanField(default=True)    
-    pdf_file = models.FileField(upload_to='books/pdfs/', null=True, blank=True)
-    cover_image = models.ImageField(upload_to='books/covers/', null=True, blank=True)
+    pdf_file = CloudinaryField('raw', folder='books/pdfs/', null=True, blank=True)
+    cover_image = CloudinaryField('image', folder='books/covers/', null=True, blank=True)
     description = models.TextField(blank=False)
     publication_date = models.DateField(null=True, blank=True)
     summary = models.TextField(blank=True)
