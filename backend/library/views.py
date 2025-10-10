@@ -29,6 +29,9 @@ from rest_framework.permissions import IsAuthenticatedOrReadOnly
 from django.views.decorators.cache import cache_control
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_control
+import requests
+from django.http import HttpResponse
+from django.shortcuts import redirect
 
 
 class CategoryView(APIView):
@@ -364,13 +367,7 @@ class DownloadBookView(APIView):
             return Response({"error": "File not available"}, status=404)
         
         filename = f"{slugify(book.title)}.pdf"
-        response = FileResponse(
-            book.pdf_file.open(),
-            content_type='application/pdf',
-            as_attachment=True,
-            filename=filename
-        )
-        response['Content-Disposition'] = f'attachment; filename="{filename}"'
+        response = redirect(book.pdf_file.url)
         return response
     
 class LibraryReports(APIView):
@@ -476,10 +473,7 @@ class PDFViewerView(APIView):
             defaults={'last_page': 1}
         )
         
-        response = FileResponse(
-            book.pdf_file.open(),
-            content_type='application/pdf'
-        )
+        response = redirect(book.pdf_file.url)
         response['Content-Disposition'] = f'inline; filename="{slugify(book.title)}.pdf"'
         return response
 class ReadingSessionView(APIView):
