@@ -58,7 +58,7 @@ export default function BookDetailPage() {
   }, [params.uuid, router, toast])
 
 const handleDownload = async () => {
-  if (!book) return;
+  if (!book?.pdf_file_url) return;
 
   const token = localStorage.getItem('library-token');
   const headers: Record<string, string> = {};
@@ -110,7 +110,7 @@ const handleBorrowClick = () => {
 };
 
 const handleReadOnline = async () => {
-  if (!book?.pdf_file) {
+  if (!book?.pdf_file_url) {
     toast({
       title: "Not available",
       description: "This book cannot be read online",
@@ -132,7 +132,7 @@ const handleReadOnline = async () => {
     if (response.ok) {
       const blob = await response.blob();
       const pdfUrl = URL.createObjectURL(blob);
-      window.open(pdfUrl, '_blank');
+      window.open(book.pdf_file_url, '_blank');
     } else {
       throw new Error('Failed to open PDF');
     }
@@ -265,7 +265,7 @@ const handleReadOnline = async () => {
     <Button 
       size="lg" 
       onClick={handleReadOnline}
-      disabled={!book.pdf_file}
+      disabled={!book.pdf_file_url}
     >
       <BookOpen className="mr-2 h-4 w-4" />
       Read Online
@@ -275,7 +275,7 @@ const handleReadOnline = async () => {
   {/* Download Button */}
   {(book.download_permission === "ALL" || 
     (book.download_permission === "AUTH" && isAuthenticated)) && 
-    book.pdf_file && (
+    book.pdf_file_url && (
     <Button 
       variant="outline" 
       size="lg" 
